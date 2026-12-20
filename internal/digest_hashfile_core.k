@@ -1,4 +1,4 @@
-namespace core;
+namespace digest_hashfile_core;
 
 import std;
 

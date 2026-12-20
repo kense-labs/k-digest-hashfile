@@ -2,7 +2,7 @@
   "scope": "多文件校验清单 (<hex>  <path>) 解析器，校验 64 位小写十六进制格式、双空格分隔、安全相对路径与重复文件检测。",
   "domain": "覆盖合法清单、非十六进制字符、长度不符、路径穿越与重复文件名共 32 组样本。",
   "mutant": [
-    "if !core::is_hex64(hex_part) {",
-    "if !core::is_hex64(hex_part) && false {"
+    "if !digest_hashfile_core::is_hex64(hex_part) {",
+    "if !digest_hashfile_core::is_hex64(hex_part) && false {"
   ]
 }

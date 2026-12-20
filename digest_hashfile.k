@@ -1,7 +1,7 @@
 namespace digest_hashfile;
 
 import std;
-import .internal.core;
+import .internal.digest_hashfile_core;
 
 struct HashEntry {
     digest: u8[..64] = "",
@@ -36,7 +36,7 @@ fn verify_manifest(src: const u8[:], out: HashManifest&) -> i64 {
         }
         let hex_part = line[..64];
         let path = line[66..];
-        if !core::is_hex64(hex_part) {
+        if !digest_hashfile_core::is_hex64(hex_part) {
             return 2;
         }
         if path.len == 0 || path.len > 63 || path[0] == 47 || find(path, "..") >= 0 {

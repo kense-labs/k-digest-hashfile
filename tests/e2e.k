@@ -18,5 +18,28 @@ fn main() {
     bad[0] = 122; // 'z'
     let rc_b = digest_hashfile::verify_manifest(bad[..], m);
     assert(rc_b == 2 && digest_hashfile::hashfile_diagnostic(rc_b) == "invalid_hex_digest");
+
+    // CRLF, malformed line, unsafe/duplicate paths, capacity exceeded & diagnostics
+    var crlf = str(h1);
+    crlf.append("  a.bin\r\n");
+    assert(digest_hashfile::verify_manifest(crlf[..], m) == 0 && m.count == 1);
+    assert(digest_hashfile::verify_manifest("short\n", m) == 1);
+    var trav = str(h1);
+    trav.append("  ../evil\n");
+    assert(digest_hashfile::verify_manifest(trav[..], m) == 3);
+    var big = str("");
+    var fname: u8[>..] = [];
+    fname.append("f00");
+    for i in 17 {
+        fname[1] = (48 + (i / 10)) as! u8;
+        fname[2] = (48 + (i % 10)) as! u8;
+        big.append(h1);
+        big.append("  ");
+        big.append(fname[..]);
+        big.push(10);
+    }
+    assert(digest_hashfile::verify_manifest(big[..], m) == 4);
+    assert(digest_hashfile::hashfile_diagnostic(3) == "unsafe_or_duplicate_path");
+    assert(digest_hashfile::hashfile_diagnostic(4) == "capacity_exceeded");
     print("E2E OK");
 }

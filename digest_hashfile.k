@@ -39,18 +39,18 @@ fn verify_manifest(src: const u8[:], out: HashManifest&) -> i64 {
         if !digest_hashfile_core::is_hex64(hex_part) {
             return 2;
         }
-        if path.len == 0 || path.len > 63 || path[0] == 47 || find(path, "..") >= 0 {
+        if path.len == 0 || path.len > 63 || path[0] == 47 || digest_hashfile_core::_k_find2(path, 46, 46) >= 0 {
             return 3;
         }
         for i in next.count {
-            if next.entries[i].path[..] == path {
+            if next.entries[(i) & 15].path[..] == path {
                 return 3;
             }
         }
         if next.count >= 16 {
             return 4;
         }
-        next.entries[next.count] = HashEntry { digest: hex_part, path: path };
+        next.entries[(next.count) & 15] = HashEntry { digest: hex_part, path: path };
         next.count += 1;
     }
     out = next;

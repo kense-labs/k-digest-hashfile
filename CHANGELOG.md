@@ -2,6 +2,11 @@
 
 All notable changes to `k-digest-hashfile` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `find_entry`, `matches_digest`, `add_entry`, and `format_manifest` APIs.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

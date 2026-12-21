@@ -13,6 +13,15 @@ fn main() {
     assert(digest_hashfile::verify_manifest(manifest[..], m) == 0 && m.count == 2);
     assert(m.entries[0].path[..] == "a.bin" && m.entries[1].path[..] == "b.bin");
 
+    // find_entry, matches_digest, add_entry, format_manifest
+    assert(digest_hashfile::find_entry(m, "b.bin") == 1 && digest_hashfile::find_entry(m, "c.bin") == -1);
+    assert(digest_hashfile::matches_digest(m, "a.bin", h1) && !digest_hashfile::matches_digest(m, "a.bin", h2));
+    var m2 = digest_hashfile::HashManifest { .. };
+    assert(digest_hashfile::add_entry(m2, h1, "a.bin") == 0 && digest_hashfile::add_entry(m2, h2, "b.bin") == 0);
+    assert(digest_hashfile::add_entry(m2, h1, "a.bin") == 3);
+    var formatted = str("");
+    assert(digest_hashfile::format_manifest(m2, formatted) == 0 && formatted[..] == manifest[..]);
+
     // Non-hex character rejected
     var bad = str(manifest[..]);
     bad[0] = 122; // 'z'

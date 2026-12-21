@@ -32,4 +32,9 @@ fn main() {
             }
         }
     }
+    var m2 = digest_hashfile::HashManifest { .. };
+    let arc = digest_hashfile::add_entry(m2, good_hex, "f1.bin");
+    var fmt = str("");
+    let frc = digest_hashfile::format_manifest(m2, fmt);
+    law(idx, true, arc == 0 && frc == 0, digest_hashfile::find_entry(m2, "f1.bin") == 0 && digest_hashfile::matches_digest(m2, "f1.bin", good_hex) && fmt.len == 73);
 }

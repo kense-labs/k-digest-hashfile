@@ -3,8 +3,12 @@
 建议导入名为 `digest_hashfile`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-verify_manifest(input, options) -> Result
-hashfile_diagnostic(error) -> Diagnostic
+verify_manifest(src, out) -> i64
+find_entry(m, path) -> i64
+matches_digest(m, path, digest) -> bool
+add_entry(m, digest, path) -> i64
+format_manifest(m, out) -> i64
+hashfile_diagnostic(error) -> const u8[:]
 ```
 
 | 契约 | 含义 |

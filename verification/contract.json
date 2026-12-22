@@ -4,5 +4,12 @@
   "mutant": [
     "if !digest_hashfile_core::is_hex64(hex_part) {",
     "if !digest_hashfile_core::is_hex64(hex_part) && false {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 17,
+    "prefix": 16,
+    "previousFull": 16,
+    "previousSource": "9ab67e2c5646b1b483b7e9b5433104ab356b3db0",
+    "preservedRowsSha256": "27598053188e09d88bbe6529592595ed0da3ca20c1fb0e1deeaa8b25905ecc12"
+  }
 }

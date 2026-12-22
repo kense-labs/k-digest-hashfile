@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `9ab67e2c5646b1b483b7e9b5433104ab356b3db0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `ac0e7db8275a4e4b43f58a6f79f9b792c491689d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为多文件校验清单 (<hex>  <path>) 解析器，校验 64 位小写十六进制格式、双空格分隔、安全相对路径与重复文件检测。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 1 个，为假的有 15 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 2 个，为假的有 15 个。
 - 输入边界为覆盖合法清单、非十六进制字符、长度不符、路径穿越与重复文件名共 32 组样本。
-- 契约文件 SHA-256 为 `e9c4393eaa35acc1695ba338108bf2868c84d8d54081f0ad8c47c7efcae02f3c`。
+- 契约文件 SHA-256 为 `7a6aa8b061b581739087d928249904a1b31933a61a010f81c40856369c0ab517`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
